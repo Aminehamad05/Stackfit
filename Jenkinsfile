@@ -15,7 +15,7 @@ pipeline {
         API_IMAGE     = "${REGISTRY_HOST}/careerpath-api"
         DOCKER_CREDENTIALS_ID = 'docker-registry-credentials'
         KUBECONFIG_CREDENTIALS_ID = 'k8s-kubeconfig'
-        DEPLOYMENT_NAME = 'stackfit'
+        DEPLOYMENT_NAME = 'stackfit-app'
         GIT_SHORT_COMMIT          = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(8) : 'dev'}"
         IMAGE_TAG                 = "${env.BUILD_NUMBER}-${GIT_SHORT_COMMIT}"
     }
@@ -99,6 +99,7 @@ pipeline {
             steps {
                 sh '''
                     helm template ${DEPLOYMENT_NAME} ${CHART_DIR} \
+                        --namespace ${NAMESPACE} \
                         --set api.repository=${API_IMAGE} \
                         --set api.tag=${IMAGE_TAG} \
                         --set web.repository=${WEB_IMAGE} \
@@ -111,6 +112,7 @@ pipeline {
                 withCredentials([file(credentialsId: "${KUBECONFIG_CREDENTIALS_ID}", variable: 'KUBECONFIG')]) {
                     sh '''
                         helm upgrade --install ${DEPLOYMENT_NAME} ${CHART_DIR} \
+                            --namespace ${NAMESPACE} --create-namespace \
                             --set api.repository=${API_IMAGE} \
                             --set api.tag=${IMAGE_TAG} \
                             --set web.repository=${WEB_IMAGE} \
