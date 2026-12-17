@@ -15,6 +15,7 @@ pipeline {
         API_IMAGE     = "${REGISTRY_HOST}/careerpath-api"
         DOCKER_CREDENTIALS_ID = 'docker-registry-credentials'
         KUBECONFIG_CREDENTIALS_ID = 'k8s-kubeconfig'
+        NAMESPACE= 'stackfit'
         DEPLOYMENT_NAME = 'stackfit-app'
         GIT_SHORT_COMMIT          = "${env.GIT_COMMIT ? env.GIT_COMMIT.take(8) : 'dev'}"
         IMAGE_TAG                 = "${env.BUILD_NUMBER}-${GIT_SHORT_COMMIT}"
