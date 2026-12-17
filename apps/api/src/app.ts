@@ -27,13 +27,15 @@ import growth from './modules/growth/routes.js';
 import fields from './modules/fields/routes.js';
 import dashboard from './modules/dashboard/routes.js';
 import chat from './modules/chat/routes.js';
+import { metricsHandler, metricsMiddleware } from './middleware/metrics.js';
 
 export function createApp(): Express {
   const app = express();
   app.use(cors());
   app.use(express.json({ limit: '1mb' }));
   app.use(morgan('dev'));
-
+  app.use(metricsMiddleware);
+  app.get('/metrics', metricsHandler);
   app.get('/api/health', (_req: Request, res: Response) => res.json({ ok: true, aiEnabled: false }));
 
   // Vanilla JS test console (dev/QA only): open /console/test-console.html.
