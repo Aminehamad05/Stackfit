@@ -16,5 +16,5 @@ export default function () {
   http.get(`${BASE_URL}/api/fields`);
   http.get(`${BASE_URL}/api/events`);
   http.get(`${BASE_URL}/api/clubs`);
-  sleep(Math.random() * 1.75);
+  sleep(Math.random() * 1.5);
 }
